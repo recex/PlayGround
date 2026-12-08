@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#07131c">
+  <title>Neon League — 1v1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game" aria-label="3D Rocket League arena"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon League home"><span class="brand-mark">N</span><span>NEON<span class="brand-light">LEAGUE</span></span></a>
+      <div class="mode-pill"><span class="live-dot"></span> EXHIBITION <i></i> 1V1</div>
+      <button class="icon-btn sound-btn" id="soundBtn" aria-label="Toggle sound" title="Sound on/off">♫</button>
+    </header>
+    <section class="scoreboard" aria-label="Match score">
+      <div class="team team-blue"><span class="team-icon">◆</span><div><b>YOU</b><small>BLUE STRIKERS</small></div></div>
+      <div class="score-center">
+        <div class="score-numbers"><span id="playerScore">0</span><em>:</em><span id="botScore">0</span></div>
+        <div class="timer-wrap"><span class="timer-dot"></span><span id="timer">5:00</span></div>
+      </div>
+      <div class="team team-orange"><div><b>RIVAL BOT</b><small>ORANGE ORBIT</small></div><span class="team-icon">◆</span></div>
+    </section>
+    <div class="match-status" id="status"><span class="status-line"></span><span id="statusText">KICK OFF IN <b>3</b></span><span class="status-line"></span></div>
+    <div class="boost-panel"><div class="boost-label"><span>BOOST</span><b id="boostValue">100</b></div><div class="boost-ring"><svg viewBox="0 0 100 100"><circle class="boost-track" cx="50" cy="50" r="43"></circle><circle id="boostArc" class="boost-arc" cx="50" cy="50" r="43"></circle></svg><span class="boost-icon">⚡</span></div><div class="boost-hint">HOLD <kbd>SHIFT</kbd></div></div>
+    <div class="speed-panel"><span class="speed-label">KM/H</span><strong id="speedValue">000</strong><span class="speed-unit">SUPERSONIC</span></div>
+    <div class="controls-card" id="controlsCard">
+      <div class="control-row"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>DRIVE</span></div>
+      <div class="control-row"><span class="keys"><kbd>SPACE</kbd></span><span>JUMP</span></div>
+      <div class="control-row"><span class="keys"><kbd>SHIFT</kbd></span><span>BOOST</span></div>
+    </div>
+    <div class="touch-controls" id="touchControls">
+      <div class="touch-pad"><button data-key="a">◀</button><button data-key="w">▲</button><button data-key="s">▼</button><button data-key="d">▶</button></div>
+      <div class="touch-actions"><button data-key="shift" class="touch-boost">BOOST</button><button data-key=" " class="touch-jump">JUMP</button></div>
+    </div>
+    <div class="crosshair"><span></span><i></i></div>
+    <div class="toast" id="toast"></div>
+    <section class="overlay" id="overlay">
+      <div class="overlay-card">
+        <div class="eyebrow"><span></span> ROCKET LEAGUE — ARCADE</div>
+        <h1>OWN THE<br><em>ARENA.</em></h1>
+        <p>One car. One ball. First to three goals takes it all.</p>
+        <button class="play-button" id="playBtn"><span>ENTER THE ARENA</span><b>↗</b></button>
+        <div class="overlay-footer"><span><i>⌨</i> WASD TO DRIVE</span><span><i>⚡</i> SHIFT TO BOOST</span></div>
+      </div>
+    </section>
+    <div class="goal-flash" id="goalFlash"><span class="goal-kicker">WHAT A SHOT!</span><strong id="goalText">GOAL!</strong></div>
+    <button class="pause-button" id="pauseBtn" aria-label="Pause game">Ⅱ</button>
+    <div class="paused-tag" id="pausedTag">PAUSED <button id="resumeBtn">RESUME</button></div>
+    <div class="mobile-note">BEST PLAYED LANDSCAPE <span>↻</span></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
